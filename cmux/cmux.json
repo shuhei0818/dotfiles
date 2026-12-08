@@ -3,6 +3,10 @@
   "schemaVersion": 1,
   "app": {
     "appearance": "dark",
+    "globalFontMagnification": 120,
     "sendAnonymousTelemetry": false
+  },
+  "sidebar": {
+    "fontSize": 11
   }
 }
