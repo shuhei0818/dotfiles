@@ -25,6 +25,12 @@ brew/Brewfile.lock.json
 # karabiner
 !/karabiner
 
+# cmux
+!/cmux
+
+# ghostty
+!/ghostty
+
 # etc
 !/templates
 !/README.md

@@ -18,14 +18,22 @@ KARABINER_SOURCE_DIR  := karabiner
 KARABINER_FILE        := $(KARABINER_SOURCE_DIR)/karabiner.json
 KARABINER_TARGET_DIR  := ~/.config/karabiner
 
+CMUX_SOURCE_DIR       := cmux
+CMUX_FILE             := $(CMUX_SOURCE_DIR)/cmux.json
+CMUX_TARGET_DIR       := ~/.config/cmux
+
+GHOSTTY_SOURCE_DIR    := ghostty
+GHOSTTY_FILE          := $(GHOSTTY_SOURCE_DIR)/config
+GHOSTTY_TARGET_DIR    := ~/.config/ghostty
+
 TEMPLATES_DIR         := templates
 
-.PHONY: deploy deploy-dotfiles deploy-local deploy-vscode deploy-karabiner \
+.PHONY: deploy deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty \
 	install install-brew install-vscode \
 	update update-brew update-vscode
 
 # Create symlinks to dotfiles.
-deploy: deploy-dotfiles deploy-local deploy-vscode deploy-karabiner
+deploy: deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty
 
 deploy-dotfiles:
 	@$(foreach val, $(DOTFILES_FILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
@@ -41,6 +49,14 @@ deploy-vscode:
 deploy-karabiner:
 	@mkdir -p $(KARABINER_TARGET_DIR)
 	@ln -sfnv $(abspath $(KARABINER_FILE)) $(KARABINER_TARGET_DIR)/$(notdir $(KARABINER_FILE))
+
+deploy-cmux:
+	@mkdir -p $(CMUX_TARGET_DIR)
+	@ln -sfnv $(abspath $(CMUX_FILE)) $(CMUX_TARGET_DIR)/$(notdir $(CMUX_FILE))
+
+deploy-ghostty:
+	@mkdir -p $(GHOSTTY_TARGET_DIR)
+	@ln -sfnv $(abspath $(GHOSTTY_FILE)) $(GHOSTTY_TARGET_DIR)/$(notdir $(GHOSTTY_FILE))
 
 # Install brew packages and vscode extensions.
 install: install-brew install-vscode

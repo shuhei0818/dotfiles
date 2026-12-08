@@ -20,6 +20,15 @@ SAVEHIST=1000000
 setopt inc_append_history
 setopt share_history
 
+# Prefix history search with Up/Down arrows
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey "^[[A" up-line-or-beginning-search
+bindkey "^[[B" down-line-or-beginning-search
+bindkey "^[OA" up-line-or-beginning-search
+bindkey "^[OB" down-line-or-beginning-search
+
 # Aliases
 alias ls="ls -GF"
 alias la="ls -a"
@@ -28,12 +37,24 @@ alias lla="ls -la"
 alias rm="rm -i"
 alias relogin='exec $SHELL -l'
 
+# zsh-autosuggestions
+if type brew &>/dev/null; then
+  BREW_PREFIX=$(brew --prefix)
+  [ -f "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
+    source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
+
 # peco + ghq
 if [ -f "$HOME/bin/pecofunc" ]; then
   source "$HOME/bin/pecofunc"
   alias ghd=peco-ghq-cd
   alias ghv=peco-ghq-code
   alias ghw=peco-ghq-gh
+fi
+
+# Prompt (Starship)
+if command -v starship &>/dev/null; then
+  eval "$(starship init zsh)"
 fi
 
 # Local overrides (company/machine specific settings)
