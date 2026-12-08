@@ -18,3 +18,13 @@ function peco-ghq-gh() {
         gh repo view -w "${destination}"
     fi
 }
+
+function gh-open() {
+    gh browse "$@"
+}
+
+function gh-open-chrome() {
+    local url
+    url=$(gh browse -n "$@") || return 1
+    open -a "Google Chrome" "$url"
+}

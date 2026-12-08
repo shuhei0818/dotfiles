@@ -50,6 +50,8 @@ if [ -f "$HOME/bin/pecofunc" ]; then
   alias ghd=peco-ghq-cd
   alias ghv=peco-ghq-code
   alias ghw=peco-ghq-gh
+  alias ghopen=gh-open
+  alias ghopen-chrome=gh-open-chrome
 fi
 
 # Prompt (Starship)
