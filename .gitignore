@@ -10,16 +10,13 @@
 
 # brew
 !/brew
+brew/Brewfile.lock.json
 
 # script
 !/scripts
 !/bin
 
-# editorconfig
-!/.editorconfig
-
 # git
-!/.commit_template
 !/.gitconfig
 
 # vscode
@@ -29,8 +26,12 @@
 !/karabiner
 
 # etc
+!/templates
 !/README.md
 !/LICENSE
 !/Makefile
 !.gitignore
 !.gitkeep
+
+# macOS
+.DS_Store

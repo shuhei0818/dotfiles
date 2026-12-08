@@ -2,8 +2,20 @@
 
 set -euC
 
+function setup_brew_env() {
+    if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -x /usr/local/bin/brew ]; then
+        eval "$(/usr/local/bin/brew shellenv)"
+    fi
+}
+
 function install_brew() {
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    setup_brew_env
+    if ! command -v brew >/dev/null 2>&1; then
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        setup_brew_env
+    fi
 }
 
 function install_all() {
@@ -14,25 +26,10 @@ function create_link() {
     make deploy
 }
 
-function init_zsh-completions() {
-    chmod -R go-w /opt/homebrew/share
-    rm -f ~/.zcompdump
-    autoload -Uz compinit
-    compinit
-}
-
-function init_jenv() {
-    jenv add "$(/usr/libexec/java_home -v '19')"
-    jenv add "$(/usr/libexec/java_home -v '17')"
-    jenv global 17.0.5
-}
-
 function main() {
     install_brew
     install_all
     create_link
-    init_zsh-completions
-    init_jenv
 }
 
 main

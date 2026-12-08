@@ -2,26 +2,26 @@
 
 ## Install
 ```bash
-$ curl -L raw.github.com/shuhei0818/dotfiles/main/scripts/download.sh | bash
+$ bash -c "$(curl -fsSL https://raw.githubusercontent.com/shuhei0818/dotfiles/main/scripts/download.sh)"
 ```
 
+## Local Settings
+`make deploy` copies templates to `~/.gitconfig.local` and `~/.zshrc.local` if they do not exist.
+
+- `~/.gitconfig.local` — Git `user.name` and `user.email`
+- `~/.zshrc.local` — Machine-specific environment variables and aliases
+
 ## Update
-### brewfile and vscode extentions.
+### Brewfile and VS Code extensions
 ```bash
 $ make update
 ```
 
 ### Homebrew
 ```bash
-# Update homebrew & fix software.
 $ brew update
-
-# Confrim software list for upgrade.
-$ brew outdated #CUI
-$ brew outdated --cask #GUI
-
-# Upgrade software.
-$ brew upgrade # CUI
-$ brew upgrade --cask --greedy # GUI
+$ brew outdated
+$ brew outdated --cask
+$ brew upgrade
+$ brew upgrade --cask --greedy
 ```
-

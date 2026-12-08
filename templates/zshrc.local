@@ -1,0 +1,2 @@
+# Local machine / company specific settings
+# export PATH="$HOME/custom/bin:$PATH"

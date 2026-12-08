@@ -8,9 +8,5 @@
     "workbench.startupEditor": "none",
     "diffEditor.ignoreTrimWhitespace": false,
     "terminal.integrated.defaultProfile.osx": "zsh",
-    "[dockerfile]": {
-        "editor.defaultFormatter": "ms-azuretools.vscode-docker"
-    },
-    "terminal.integrated.enableMultiLinePasteWarning": false,
-    "security.workspace.trust.untrustedFiles": "open"
+    "terminal.integrated.enableMultiLinePasteWarning": false
 }
