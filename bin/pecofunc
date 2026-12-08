@@ -20,16 +20,29 @@ function peco-ghq-gh() {
 }
 
 function gh-open() {
-    gh browse "$@"
+    local destination=$(ghq list -p | peco --prompt "ghopen ❯")
+    if [ -n "$destination" ]; then
+        local url
+        url=$(git -C "${destination}" remote get-url origin 2>/dev/null | sed -E 's#^ssh://git@([^/]+)/#https://\1/#; s#^git@([^:]+):#https://\1/#; s#\.git$##')
+        if [ -n "$url" ]; then
+            open "$url"
+        else
+            echo "origin remote not found" >&2
+            return 1
+        fi
+    fi
 }
 
 function gh-open-chrome() {
-    local url
-    url=$(git remote get-url origin 2>/dev/null | sed -E 's#^git@([^:]+):#https://\1/#; s#\.git$##')
-    if [ -n "$url" ]; then
-        open -a "Google Chrome" "$url"
-    else
-        echo "origin remote not found" >&2
-        return 1
+    local destination=$(ghq list -p | peco --prompt "ghopen-chrome ❯")
+    if [ -n "$destination" ]; then
+        local url
+        url=$(git -C "${destination}" remote get-url origin 2>/dev/null | sed -E 's#^ssh://git@([^/]+)/#https://\1/#; s#^git@([^:]+):#https://\1/#; s#\.git$##')
+        if [ -n "$url" ]; then
+            open -a "Google Chrome" "$url"
+        else
+            echo "origin remote not found" >&2
+            return 1
+        fi
     fi
 }
