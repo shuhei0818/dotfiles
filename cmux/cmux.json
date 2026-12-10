@@ -8,5 +8,10 @@
   },
   "sidebar": {
     "fontSize": 11
+  },
+  "terminal": {
+    "copyOnSelect": true,
+    "showCopyConfirmation": true,
+    "reflowHardWrapOnCopy": true
   }
 }
