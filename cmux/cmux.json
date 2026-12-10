@@ -3,6 +3,7 @@
   "schemaVersion": 1,
   "app": {
     "appearance": "dark",
+    "language": "en",
     "globalFontMagnification": 120,
     "sendAnonymousTelemetry": false
   },
