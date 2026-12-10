@@ -1,0 +1,9 @@
+{
+  "Style": {
+    "Basic": ["on_default", "default"],
+    "SavedSelection": ["bold", "on_yellow", "black"],
+    "Selected": ["bold", "on_black", "default"],
+    "Query": ["yellow", "bold"],
+    "Matched": ["cyan", "on_default", "bold"]
+  }
+}

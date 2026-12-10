@@ -31,6 +31,9 @@ brew/Brewfile.lock.json
 # ghostty
 !/ghostty
 
+# peco
+!/peco
+
 # etc
 !/templates
 !/README.md

@@ -26,14 +26,18 @@ GHOSTTY_SOURCE_DIR    := ghostty
 GHOSTTY_FILE          := $(GHOSTTY_SOURCE_DIR)/config
 GHOSTTY_TARGET_DIR    := ~/.config/ghostty
 
+PECO_SOURCE_DIR       := peco
+PECO_FILE             := $(PECO_SOURCE_DIR)/config.json
+PECO_TARGET_DIR       := ~/.config/peco
+
 TEMPLATES_DIR         := templates
 
-.PHONY: deploy deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty \
+.PHONY: deploy deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty deploy-peco \
 	install install-brew install-vscode \
 	update update-brew update-vscode
 
 # Create symlinks to dotfiles.
-deploy: deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty
+deploy: deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty deploy-peco
 
 deploy-dotfiles:
 	@$(foreach val, $(DOTFILES_FILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
@@ -57,6 +61,10 @@ deploy-cmux:
 deploy-ghostty:
 	@mkdir -p $(GHOSTTY_TARGET_DIR)
 	@ln -sfnv $(abspath $(GHOSTTY_FILE)) $(GHOSTTY_TARGET_DIR)/$(notdir $(GHOSTTY_FILE))
+
+deploy-peco:
+	@mkdir -p $(PECO_TARGET_DIR)
+	@ln -sfnv $(abspath $(PECO_FILE)) $(PECO_TARGET_DIR)/$(notdir $(PECO_FILE))
 
 # Install brew packages and vscode extensions.
 install: install-brew install-vscode
