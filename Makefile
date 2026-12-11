@@ -35,14 +35,20 @@ ANTIGRAVITY_SETTINGS     := $(ANTIGRAVITY_SOURCE_DIR)/settings.json
 ANTIGRAVITY_STATUSLINE   := $(ANTIGRAVITY_SOURCE_DIR)/statusline.sh
 ANTIGRAVITY_TARGET_DIR   := $(HOME)/.gemini/antigravity-cli
 
+ORCA_SOURCE_DIR          := orca
+ORCA_SETTINGS            := $(ORCA_SOURCE_DIR)/settings.json
+ORCA_PLUGINS_FILE        := $(ORCA_SOURCE_DIR)/plugins
+ORCA_SYNC_SCRIPT         := scripts/orca-settings.py
+ORCA_DEFAULT_PLUGINS     := stablyai.orca-github-vscode-theme|stablyai.orca-vscode-default-themes
+
 TEMPLATES_DIR         := templates
 
-.PHONY: deploy deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty deploy-peco deploy-antigravity \
-	install install-brew install-vscode \
-	update update-brew update-vscode update-antigravity
+.PHONY: deploy deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty deploy-peco deploy-antigravity deploy-orca \
+	install install-brew install-vscode install-orca \
+	update update-brew update-vscode update-antigravity update-orca
 
 # Create symlinks to dotfiles.
-deploy: deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty deploy-peco deploy-antigravity
+deploy: deploy-dotfiles deploy-local deploy-vscode deploy-karabiner deploy-cmux deploy-ghostty deploy-peco deploy-antigravity deploy-orca
 
 deploy-dotfiles:
 	@$(foreach val, $(DOTFILES_FILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
@@ -86,8 +92,11 @@ deploy-antigravity:
 		cp -v "$(ANTIGRAVITY_SETTINGS)" "$(ANTIGRAVITY_TARGET_DIR)/settings.json"; \
 	fi
 
-# Install brew packages and vscode extensions.
-install: install-brew install-vscode
+deploy-orca:
+	@python3 "$(ORCA_SYNC_SCRIPT)" "$(ORCA_SETTINGS)"
+
+# Install brew packages, vscode extensions, and orca plugins.
+install: install-brew install-vscode install-orca
 
 install-brew:
 	@brew bundle --file '$(BREW_FILE)'
@@ -100,8 +109,25 @@ install-vscode:
 		echo "VS Code CLI not found; skipping extensions install." >&2; \
 	fi
 
-# Update Brewfile, vscode extensions, and antigravity settings.
-update: update-brew update-vscode update-antigravity
+install-orca:
+	@ORCA_BIN="$$(command -v orca 2>/dev/null || echo '/Applications/Orca.app/Contents/Resources/bin/orca')"; \
+	if [ -x "$$ORCA_BIN" ] && [ -f "$(ORCA_PLUGINS_FILE)" ]; then \
+		INSTALLED="$$("$$ORCA_BIN" plugin list 2>/dev/null | awk '{print $$1}')"; \
+		while IFS= read -r plugin; do \
+			[ -z "$$plugin" ] && continue; \
+			case "$$plugin" in \#*) continue ;; esac; \
+			if echo "$$INSTALLED" | grep -qx "$$plugin"; then \
+				echo "Orca plugin already installed: $$plugin"; \
+			else \
+				"$$ORCA_BIN" plugin install "$$plugin"; \
+			fi; \
+		done < "$(ORCA_PLUGINS_FILE)"; \
+	else \
+		echo "Orca CLI not found; skipping plugins install." >&2; \
+	fi
+
+# Update Brewfile, vscode extensions, antigravity settings, and orca plugins.
+update: update-brew update-vscode update-antigravity update-orca
 
 update-brew:
 	@brew bundle dump --force --file '$(BREW_FILE)'
@@ -123,4 +149,13 @@ update-antigravity:
 		else \
 			rm -f "$$TMP_FILE"; exit 1; \
 		fi; \
+	fi
+
+update-orca:
+	@ORCA_BIN="$$(command -v orca 2>/dev/null || echo '/Applications/Orca.app/Contents/Resources/bin/orca')"; \
+	if [ -x "$$ORCA_BIN" ]; then \
+		"$$ORCA_BIN" plugin list 2>/dev/null | awk '{print $$1}' | grep -Ev '^($(ORCA_DEFAULT_PLUGINS))$$' | sort -u > "$(ORCA_PLUGINS_FILE)"; \
+		echo "Updated $(ORCA_PLUGINS_FILE)"; \
+	else \
+		echo "Orca CLI not found; skipping $(ORCA_PLUGINS_FILE) update." >&2; \
 	fi

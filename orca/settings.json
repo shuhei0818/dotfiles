@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "theme": "dark",
+    "pluginAppThemeDark": "plugin:stablyai.orca-catppuccin-theme/catppuccin-mocha",
+    "editorThemeDark": "plugin:stablyai.orca-catppuccin-theme/catppuccin-mocha",
+    "terminalThemeDark": "Catppuccin Mocha",
+    "terminalFontFamily": "SF Mono",
+    "terminalFontSize": 12,
+    "terminalBackgroundOpacity": 1,
+    "windowMaterial": "off",
+    "windowBackgroundBlur": false,
+    "terminalClipboardOnSelect": true,
+    "uiLanguage": "en",
+    "telemetry": {
+      "optedIn": false
+    }
+  },
+  "ui": {
+    "uiZoomLevel": 1
+  }
+}

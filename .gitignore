@@ -37,6 +37,9 @@ brew/Brewfile.lock.json
 # antigravity
 !/antigravity
 
+# orca
+!/orca
+
 # etc
 !/templates
 !/README.md
@@ -47,3 +50,7 @@ brew/Brewfile.lock.json
 
 # macOS
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
