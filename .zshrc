@@ -60,5 +60,11 @@ if command -v starship &>/dev/null; then
   eval "$(starship init zsh)"
 fi
 
+# Orca
+if [[ "$TERM_PROGRAM" == "Orca" ]] && [[ -x "${ORCA_CLI_BIN_DIR}/orca" ]]; then
+  path=("$ORCA_CLI_BIN_DIR" $path)
+  export GH_BROWSER="${ORCA_CLI_BIN_DIR}/orca tab create --focus --split right --url"
+fi
+
 # Local overrides (company/machine specific settings)
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

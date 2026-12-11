@@ -25,7 +25,11 @@ function gh-open() {
         local url
         url=$(git -C "${destination}" remote get-url origin 2>/dev/null | sed -E 's#^ssh://git@([^/]+)/#https://\1/#; s#^git@([^:]+):#https://\1/#; s#\.git$##')
         if [ -n "$url" ]; then
-            open "$url"
+            if [[ "$TERM_PROGRAM" == "Orca" ]] && [[ -x "${ORCA_CLI_BIN_DIR}/orca" ]]; then
+                "${ORCA_CLI_BIN_DIR}/orca" tab create --focus --split right --url "$url"
+            else
+                open "$url"
+            fi
         else
             echo "origin remote not found" >&2
             return 1
