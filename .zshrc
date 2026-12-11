@@ -63,7 +63,7 @@ fi
 # Orca
 if [[ "$TERM_PROGRAM" == "Orca" ]] && [[ -x "${ORCA_CLI_BIN_DIR}/orca" ]]; then
   path=("$ORCA_CLI_BIN_DIR" $path)
-  export GH_BROWSER="${ORCA_CLI_BIN_DIR}/orca tab create --focus --split right --url"
+  export GH_BROWSER="${ORCA_CLI_BIN_DIR}/orca tab create --focus --url"
 fi
 
 # Local overrides (company/machine specific settings)

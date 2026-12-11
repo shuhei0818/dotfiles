@@ -26,7 +26,7 @@ function gh-open() {
         url=$(git -C "${destination}" remote get-url origin 2>/dev/null | sed -E 's#^ssh://git@([^/]+)/#https://\1/#; s#^git@([^:]+):#https://\1/#; s#\.git$##')
         if [ -n "$url" ]; then
             if [[ "$TERM_PROGRAM" == "Orca" ]] && [[ -x "${ORCA_CLI_BIN_DIR}/orca" ]]; then
-                "${ORCA_CLI_BIN_DIR}/orca" tab create --focus --split right --url "$url"
+                "${ORCA_CLI_BIN_DIR}/orca" tab create --focus --url "$url"
             else
                 open "$url"
             fi
