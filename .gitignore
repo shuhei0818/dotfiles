@@ -34,6 +34,9 @@ brew/Brewfile.lock.json
 # peco
 !/peco
 
+# antigravity
+!/antigravity
+
 # etc
 !/templates
 !/README.md

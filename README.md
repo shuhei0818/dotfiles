@@ -11,8 +11,19 @@ $ bash -c "$(curl -fsSL https://raw.githubusercontent.com/shuhei0818/dotfiles/ma
 - `~/.gitconfig.local` — Git `user.name` and `user.email`
 - `~/.zshrc.local` — Machine-specific environment variables and aliases
 
+### Antigravity CLI
+`make deploy-antigravity` (included in `make deploy`) symlinks `antigravity/statusline.sh` and merges `antigravity/settings.json` into `~/.gemini/antigravity-cli/settings.json` while preserving local `trustedWorkspaces`.
+
+```bash
+# Apply dotfiles settings (keeps local trustedWorkspaces)
+$ make deploy-antigravity
+
+# Pull local settings back into dotfiles (excludes trustedWorkspaces)
+$ make update-antigravity
+```
+
 ## Update
-### Brewfile and VS Code extensions
+### Brewfile, VS Code extensions, and Antigravity CLI settings
 ```bash
 $ make update
 ```

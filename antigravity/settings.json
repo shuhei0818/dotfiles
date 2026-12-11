@@ -1,0 +1,34 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "altScreenMode": "always",
+  "colorScheme": "dark",
+  "model": "Gemini 4 Neon (Medium)",
+  "enableTerminalSandbox": true,
+  "permissions": {
+    "allow": [],
+    "deny": [
+      "read_file(.env)",
+      "read_file(.env.local)",
+      "read_file(.env.development)",
+      "read_file(.env.staging)",
+      "read_file(.env.production)",
+      "read_file(~/.ssh)",
+      "read_file(~/.aws)",
+      "read_file(~/.config/gh)",
+      "command(rm -rf *)",
+      "command(rm -fr *)",
+      "command(git push --force *)",
+      "command(git push -f *)",
+      "command(sudo *)"
+    ],
+    "ask": [
+      "command(git reset --hard *)",
+      "command(git clean -f *)",
+      "command(git clean -fd *)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh"
+  }
+}
