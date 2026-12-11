@@ -82,7 +82,7 @@ deploy-antigravity:
 	@ln -sfnv "$(abspath $(ANTIGRAVITY_STATUSLINE))" "$(ANTIGRAVITY_TARGET_DIR)/$(notdir $(ANTIGRAVITY_STATUSLINE))"
 	@if [ -f "$(ANTIGRAVITY_TARGET_DIR)/settings.json" ] && command -v jq >/dev/null 2>&1; then \
 		TMP_FILE="$$(mktemp)"; \
-		if jq -s '.[1] + (.[0] | {trustedWorkspaces} | with_entries(select(.value != null)))' "$(ANTIGRAVITY_TARGET_DIR)/settings.json" "$(ANTIGRAVITY_SETTINGS)" > "$$TMP_FILE"; then \
+		if jq -s '.[1] + (.[0] | {trustedWorkspaces, title} | with_entries(select(.value != null)))' "$(ANTIGRAVITY_TARGET_DIR)/settings.json" "$(ANTIGRAVITY_SETTINGS)" > "$$TMP_FILE"; then \
 			mv "$$TMP_FILE" "$(ANTIGRAVITY_TARGET_DIR)/settings.json"; \
 			echo "Merged $(ANTIGRAVITY_SETTINGS) -> $(ANTIGRAVITY_TARGET_DIR)/settings.json"; \
 		else \
@@ -143,9 +143,9 @@ update-antigravity:
 		echo "jq is required for update-antigravity." >&2; exit 1; \
 	else \
 		TMP_FILE="$$(mktemp)"; \
-		if jq 'del(.trustedWorkspaces)' "$(ANTIGRAVITY_TARGET_DIR)/settings.json" > "$$TMP_FILE"; then \
+		if jq 'del(.trustedWorkspaces, .title)' "$(ANTIGRAVITY_TARGET_DIR)/settings.json" > "$$TMP_FILE"; then \
 			mv "$$TMP_FILE" "$(ANTIGRAVITY_SETTINGS)"; \
-			echo "Updated $(ANTIGRAVITY_SETTINGS) (excluded trustedWorkspaces)"; \
+			echo "Updated $(ANTIGRAVITY_SETTINGS) (excluded trustedWorkspaces, title)"; \
 		else \
 			rm -f "$$TMP_FILE"; exit 1; \
 		fi; \

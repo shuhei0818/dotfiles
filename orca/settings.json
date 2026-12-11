@@ -10,6 +10,8 @@
     "windowMaterial": "off",
     "windowBackgroundBlur": false,
     "terminalClipboardOnSelect": true,
+    "openLinksInApp": true,
+    "openLinksInAppPreferencePrompted": true,
     "uiLanguage": "en",
     "telemetry": {
       "optedIn": false
